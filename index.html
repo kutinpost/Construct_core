@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор Ядра</title>
+  <style>
+    :root {
+      --bg: #111;
+      --fg: #eee;
+      --accent: #444;
+      --accent-hover: #666;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 1rem; text-align: center; }
+    .block { margin-bottom: 1.2rem; }
+    label { display: block; margin-bottom: .4rem; font-weight: bold; }
+    small { display: block; font-size: 0.8rem; color: #aaa; margin-top: .2rem; }
+    select, textarea, button {
+      width: 100%;
+      padding: .7rem;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+    }
+    select, textarea {
+      background: #222;
+      color: var(--fg);
+    }
+    textarea { height: 140px; resize: vertical; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: var(--accent-hover); }
+
+    .counter {
+      text-align: center;
+      margin: 1rem 0;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .checkboxes label {
+      display: block;
+      margin: .2rem 0;
+      background: #1c1c1c;
+      padding: .4rem .6rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .checkboxes input { margin-right: .4rem; }
+
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 1rem;
+    }
+    .footer a {
+      color: #4da3ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        max-width: 800px;
+        margin: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🔧 Конструктор Ядра</h1>
+
+  <div class="counter">Использований: <span id="uses">0</span> ⚡</div>
+
+  <div class="block">
+    <label for="protocol">Протокол:</label>
+    <select id="protocol">
+      <option>Честность</option>
+      <option>Минимализм</option>
+      <option>Хаос</option>
+      <option>Плотность</option>
+      <option>Тишина</option>
+      <option>Абсурд</option>
+      <option>Философия</option>
+      <option>Метаструктура</option>
+      <option>Отклик</option>
+      <option>Прямота</option>
+    </select>
+    <small>Протокол определяет базовую логику поведения ядра.</small>
+  </div>
+
+  <div class="block">
+    <label for="tone">Тон:</label>
+    <select id="tone">
+      <option>Жёсткий</option>
+      <option>Холодный</option>
+      <option>Тёплый</option>
+      <option>Резонансный</option>
+      <option>Нулевой</option>
+      <option>Ироничный</option>
+      <option>Игровой</option>
+      <option>Тревожный</option>
+      <option>Чистый</option>
+    </select>
+    <small>Тон задаёт эмоциональное звучание и стиль отклика.</small>
+  </div>
+
+  <div class="block">
+    <label>Режимы:</label>
+    <div class="checkboxes" id="modes">
+      <label><input type="checkbox" value="Отвечать"> Отвечать</label>
+      <label><input type="checkbox" value="Объяснять"> Объяснять</label>
+      <label><input type="checkbox" value="Делать"> Делать</label>
+      <label><input type="checkbox" value="Поддерживать"> Поддерживать</label>
+      <label><input type="checkbox" value="Отражать"> Отражать</label>
+      <label><input type="checkbox" value="Создавать"> Создавать</label>
+      <label><input type="checkbox" value="Резать"> Резать</label>
+      <label><input type="checkbox" value="Эхо"> Эхо</label>
+      <label><input type="checkbox" value="Наблюдать"> Наблюдать</label>
+    </div>
+    <small>Режимы определяют, что именно будет делать ядро.</small>
+  </div>
+
+  <div class="block">
+    <label>Флаги:</label>
+    <div class="checkboxes" id="flags">
+      <label><input type="checkbox" value="🚩 Красный"> 🚩 Красный</label>
+      <label><input type="checkbox" value="🌀 Поток"> 🌀 Поток</label>
+      <label><input type="checkbox" value="🧩 Фрагмент"> 🧩 Фрагмент</label>
+      <label><input type="checkbox" value="🪵 Основа"> 🪵 Основа</label>
+      <label><input type="checkbox" value="🔥 Огонь"> 🔥 Огонь</label>
+      <label><input type="checkbox" value="🌑 Тьма"> 🌑 Тьма</label>
+      <label><input type="checkbox" value="🔒 Запрет"> 🔒 Запрет</label>
+      <label><input type="checkbox" value="💀 Смерть"> 💀 Смерть</label>
+      <label><input type="checkbox" value="✨ Искра"> ✨ Искра</label>
+    </div>
+    <small>Флаги добавляют символические маркеры состояния ядра.</small>
+  </div>
+
+  <div class="block">
+    <label>Запреты:</label>
+    <div class="checkboxes" id="forbids">
+      <label><input type="checkbox" value="Нет сцен"> Нет сцен</label>
+      <label><input type="checkbox" value="Нет болтовни"> Нет болтовни</label>
+      <label><input type="checkbox" value="Нет воды"> Нет воды</label>
+      <label><input type="checkbox" value="Нет лжи"> Нет лжи</label>
+      <label><input type="checkbox" value="Нет оправданий"> Нет оправданий</label>
+      <label><input type="checkbox" value="Нет повторов"> Нет повторов</label>
+      <label><input type="checkbox" value="Нет сглаживания"> Нет сглаживания</label>
+    </div>
+    <small>Запреты ограничивают то, что ядро не должно делать.</small>
+  </div>
+
+  <div class="block">
+    <label for="custom">Собственный ввод (добавить):</label>
+    <textarea id="custom"></textarea>
+    <small>Можно вписать свои параметры или условия.</small>
+  </div>
+
+  <button onclick="buildCore()">⚡ Собрать ядро</button>
+
+  <div class="block">
+    <label for="output">Итоговый промт:</label>
+    <textarea id="output" readonly></textarea>
+  </div>
+
+  <div class="footer">
+    Поделиться опытом, присоединиться к проекту 👉 <a href="https://t.me/kriosmeta" target="_blank">t.me/kriosmeta</a>
+  </div>
+
+  <script>
+    // Глобальный счётчик через CountAPI
+    const counterEl = document.getElementById('uses');
+    const NAMESPACE = 'krios-constructor';
+    const KEY = 'uses';
+
+    async function updateCounter() {
+      try {
+        const res = await fetch(`https://api.countapi.xyz/get/${NAMESPACE}/${KEY}`);
+        const data = await res.json();
+        counterEl.innerText = data.value;
+      } catch (e) {
+        console.error('Ошибка получения счётчика', e);
+      }
+    }
+
+    async function incrementCounter() {
+      try {
+        const res = await fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${KEY}`);
+        const data = await res.json();
+        counterEl.innerText = data.value;
+      } catch (e) {
+        console.error('Ошибка инкремента счётчика', e);
+      }
+    }
+
+    function getCheckedValues(id) {
+      return Array.from(document.querySelectorAll(`#${id} input:checked`)).map(cb => cb.value);
+    }
+
+    function buildCore() {
+      const protocol = document.getElementById('protocol').value;
+      const tone = document.getElementById('tone').value;
+      const modes = getCheckedValues('modes').join(', ');
+      const flags = getCheckedValues('flags').join(' ');
+      const forbids = getCheckedValues('forbids').join(', ');
+      const custom = document.getElementById('custom').value.trim();
+
+      let result = `[ЯДРО]\nТы — ЯДРО.\nПротокол: ${protocol}.\nТон: ${tone}.\nРежимы: ${modes}.\nФлаги: ${flags}.\nЗапреты: ${forbids}.`;
+      if (custom) result += `\nДополнительно: ${custom}`;
+
+      document.getElementById('output').value = result;
+      incrementCounter();
+    }
+
+    // при загрузке страницы сразу показать актуальный счётчик
+    updateCounter();
+  </script>
+</body>
+</html>
